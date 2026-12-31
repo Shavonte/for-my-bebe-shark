@@ -61,6 +61,11 @@ h1{font-size:36px}
 #wish{width:100%;font:inherit;font-size:16px;padding:12px;border:3px solid #5b4216;border-radius:14px;margin-top:8px;background:#fff;color:#5b4216}
 .item.did{background:#ffe680;text-decoration:line-through}
 .item.did::after{content:' ✅'}
+.pen{display:inline-block;width:0;font-size:24px;animation:scribble .25s infinite alternate}
+@keyframes scribble{to{rotate:-15deg;translate:2px -2px}}
+#modal{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:#5b421699}
+#modal .box{width:100%;max-width:300px;animation:boing .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes boing{from{scale:.4;opacity:0}}
 </style>
 </head>
 <body>
@@ -95,7 +100,7 @@ h1{font-size:36px}
 <section>
   <h1>Catch the bebe shark</h1><p id="score">Tap it 5 times</p>
   <div id="sea"><button id="shark" aria-label="Shark">🦈</button></div>
-  <button class="next" id="unlock" hidden>You caught it! Next</button>
+  <div id="modal" role="dialog" aria-label="Shark caught" hidden><div class="box"><p style="font-size:60px;margin:0">🦈🎉</p><h2>You caught the bebe shark!</h2><button class="next" id="unlock">Next</button></div></div>
 </section>
 <section>
   <h1>Your coupons</h1><p>Tap one to claim it</p>
@@ -160,9 +165,18 @@ if(!b.classList.contains('open')){b.classList.add('open');b.textContent=b.datase
 b.classList.add('away');setTimeout(()=>{deck.push(deck.shift());b.classList.remove('away','open');b.innerHTML=front;stack()},350)}});
 stack();
 let hits=0;
-$('shark').onclick=e=>{hits++;$('score').textContent='Caught '+Math.min(hits,5)+' of 5';e.target.style.left=Math.random()*75+'%';e.target.style.top=Math.random()*70+'%';if(hits>=5)$('unlock').hidden=false};
+$('shark').onclick=e=>{hits++;$('score').textContent='Caught '+Math.min(hits,5)+' of 5';e.target.style.left=Math.random()*75+'%';e.target.style.top=Math.random()*70+'%';if(hits>=5)$('modal').hidden=false};
 document.querySelectorAll('.coupon').forEach(b=>b.onclick=()=>{b.textContent='Claimed 💗';b.disabled=true});
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');s.className='pop';s.textContent=['💛','✨','🌼','🍯'][i%4];s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--x:${Math.cos(i*.63)*90}px;--y:${Math.sin(i*.63)*90}px`;document.body.append(s);setTimeout(()=>s.remove(),800)}},true);
+const letter=document.querySelector('.letter'),chars=Array.from(letter.textContent),pen=document.createElement('span');
+pen.className='pen';pen.textContent='✍️';
+let timer,writing=false;
+function finish(){clearInterval(timer);letter.textContent=chars.join('')}
+function write(){clearInterval(timer);let i=0;const ink=document.createTextNode('');letter.textContent='';letter.append(ink,pen);
+timer=setInterval(()=>{ink.data+=chars[i++];if(i>=chars.length)finish()},20)}
+letter.onclick=finish;
+new MutationObserver(()=>{const on=letter.closest('section').classList.contains('on');if(on&&!writing)write();if(!on)clearInterval(timer);writing=on}).observe(letter.closest('section'),{attributes:true});
+$('unlock').addEventListener('click',()=>{$('modal').hidden=true;hits=0;$('score').textContent='Tap it 5 times'});
 </script>
 </body>
 </html>
