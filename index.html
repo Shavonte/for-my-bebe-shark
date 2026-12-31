@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For my sakura</title>
+<meta name="claude:search" content="A seven-page New Year 2027 surprise card with an envelope, scratch card, photo slideshow, flip cards, a tap-the-shark game, coupons and a letter. Navy, pink and gold.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&family=Caveat:wght@700&family=Dancing+Script:wght@600&family=Nunito:wght@500;800&display=swap');
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:28px 14px;min-height:100vh;text-align:center;overflow-x:hidden;color:#5b4216;font-family:Nunito,system-ui,sans-serif;background:#ffef9f radial-gradient(#fff8d4 3px,transparent 4px) 0 0/28px 28px}
+main{max-width:360px;margin:auto}
+section{display:none}
+section.on{display:block;position:relative;z-index:1;background:#fffdf3 repeating-linear-gradient(transparent 0 31px,#f4e3a1 31px 32px);border:3px solid #5b4216;border-radius:26px;box-shadow:10px 10px 0 #f2b84b;padding:28px 18px;animation:in .7s cubic-bezier(.3,1.5,.5,1)}
+section.on::before{content:"";position:absolute;top:-14px;left:50%;width:130px;height:28px;translate:-50%;rotate:-3deg;background:repeating-linear-gradient(45deg,#ffc9a8cc 0 8px,#ffe0c9cc 8px 16px)}
+h1{font:700 46px/1 Caveat,cursive;margin:8px 0 14px;rotate:-2deg}
+button{font:800 16px Nunito,system-ui,sans-serif;color:#5b4216;background:#ffd84d;border:3px solid #5b4216;border-radius:40px;padding:11px 22px;margin:8px 4px;box-shadow:0 5px 0 #5b4216;cursor:pointer}
+button:active{translate:0 5px;box-shadow:none}
+button.next{animation:bounce 1.5s ease-in-out infinite}
+.env{position:relative;width:240px;height:160px;margin:40px auto;background:#ffd98a;border:3px solid #5b4216;border-radius:12px;animation:float 3s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;background:#ffc95c;clip-path:polygon(0 0,100% 0,50% 62%)}
+.env::after{content:"\1F49B";position:absolute;left:50%;top:62%;translate:-50% -50%;font-size:30px;width:60px;height:60px;line-height:60px;border-radius:50%;background:#e8735a}
+.box{background:#fff;border:3px solid #5b4216;border-radius:18px;padding:20px 14px;line-height:1.6;margin:8px 0}
+#card{position:relative;height:320px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
+#pic{width:100%;height:260px;object-fit:cover}
+#cap{font:700 28px Caveat,cursive;margin:6px 0}
+section:nth-of-type(3) .box{rotate:2deg;border-radius:4px;box-shadow:6px 8px 0 #f2b84b;min-height:120px}
+.item{display:block;width:100%;margin:12px 0;border-style:dashed;background:#fff}
+#deck{position:relative;height:250px;margin:16px 14px 30px}
+#deck .love{position:absolute;inset:0 0 30px;width:100%;margin:0;font:700 30px/1.5 Caveat,cursive;border-radius:22px;background:#fff;box-shadow:5px 6px 0 #f2b84b;transition:transform .35s,opacity .35s}
+#deck .love.open{background:#ffe680;animation:flipin .5s}
+#deck .love.away{transform:translateX(120%) rotate(18deg)!important;opacity:0}
+#sea{position:relative;height:260px;border:3px solid #5b4216;border-radius:18px;background:linear-gradient(#cdeffa,#8fd0e8)}
+#shark{position:absolute;left:40%;top:40%;font-size:48px;background:none;border:0;box-shadow:none;padding:0;transition:.4s}
+.petal{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite}
+.pop{position:fixed;z-index:9;pointer-events:none;animation:pop .8s ease-out forwards}
+@keyframes in{from{opacity:0;translate:60px 0;rotate:5deg}}
+@keyframes bounce{50%{scale:1.07}}
+@keyframes float{50%{translate:0 -12px;rotate:2deg}}
+@keyframes flipin{from{scale:0 1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pop{to{translate:var(--x) var(--y);scale:1.6;rotate:180deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.petal,.pop{display:none}}
+.bun{animation:float 2s ease-in-out infinite}
+.letter{position:relative;text-align:left;white-space:pre-line;font:600 20px/1.7 'Dancing Script',cursive}
+.letter::first-line{font-size:28px;color:#c4572f}
+section:last-of-type .box{background:linear-gradient(#fffaf0,#fff1c2);border:4px double #c4872f;box-shadow:inset 0 0 0 6px #fffdf3,6px 8px 0 #f2b84b;padding:34px 20px}
+section:last-of-type .box::before{content:"🌼 💛 🍯 💛 🌼";display:block;text-align:center;margin-bottom:14px}
+section:last-of-type .box::after{content:"💌";display:block;text-align:center;font-size:40px;animation:float 2.5s ease-in-out infinite}
+#deck{height:470px}
+#deck .love{overflow-y:auto;padding:16px}
+#deck .love.open{font:600 19px/1.5 'Dancing Script',cursive}
+body,button{font-family:Fredoka,system-ui,sans-serif}
+h1,#cap{font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+h1{font-size:36px}
+.letter,#deck .love,#deck .love.open{font-family:'Patrick Hand',cursive;font-weight:400}
+.letter{font-size:20px;line-height:1.6}
+.letter::first-line{font-size:24px}
+#wish{width:100%;font:inherit;font-size:16px;padding:12px;border:3px solid #5b4216;border-radius:14px;margin-top:8px;background:#fff;color:#5b4216}
+.item.did{background:#ffe680;text-decoration:line-through}
+.item.did::after{content:' ✅'}
+</style>
+</head>
+<body>
+<main>
+<section class="on">
+  <h1>For my sakura 🌸</h1><div class="env"></div>
+  <button class="next">Open it, honey bunny</button>
+</section>
+<section>
+  <h1>Scratch the gold</h1>
+  <div id="card" class="box"><svg class="bun" viewBox="0 0 100 110" width="90" aria-label="Little bunny"><g fill="#fff" stroke="#5b4216" stroke-width="3"><ellipse cx="35" cy="28" rx="11" ry="26"/><ellipse cx="65" cy="28" rx="11" ry="26"/><circle cx="50" cy="72" r="34"/></g><g fill="#5b4216"><circle cx="39" cy="68" r="4"/><circle cx="61" cy="68" r="4"/></g><g fill="#ffb3b3"><circle cx="29" cy="80" r="6"/><circle cx="71" cy="80" r="6"/></g><path d="M43 80q7 8 14 0" fill="none" stroke="#5b4216" stroke-width="3"/></svg><h2>Happy New Year 2027, Rhianne!</h2>
+  <canvas id="c" width="340" height="368"></canvas></div>
+  <button id="all">Reveal without scratching</button><button class="next">Next</button>
+</section>
+<section>
+  <h1>Our 2027 bucket list</h1>
+  <p>Tap to check it off. Add your own too!</p>
+  <div id="list"></div>
+  <input id="wish" maxlength="80" placeholder="Add your wish, bebe" aria-label="Add your wish">
+  <button id="add">Add</button><button class="next">Next</button>
+</section>
+<section>
+  <h1>Why I love you</h1><p>Tap to reveal, tap again for the next</p>
+  <div id="deck">
+    <button class="love" data-t="First, it's your smile and your laugh. Seeing you smile and hearing you laugh make me smile too. I love seeing you happy, so please, always be as happy as you can be, okay? You deserve all the happiness in the world.">💗<br>Tap to reveal</button>
+    <button class="love" data-t="Second, it's because you're always there for me. You're there every minute, every second, and every hour. Not just during the happiest moments of my life, but especially during the toughest ones. Thank you for staying by my side, listening to me, and making me feel that I'm never alone. It means more to me than you could ever imagine.">🌼<br>Tap to reveal</button>
+    <button class="love" data-t="And lastly, it's your existence. I love you simply because you're you. Your eyes, your smile, your laugh, and every little thing that makes you who you are. I love everything about you, even the little things you might not notice about yourself. You don't have to do anything special to make me love you. Just being you is already more than enough.">🍯<br>Tap to reveal</button>
+    <button class="love" data-t="So please, take care of yourself every day, okay? You're my oxygen, my happiness, and one of the most precious parts of my life. I want you to be healthy, safe, and happy always. I love you, baby. ❤️">💌<br>One more thing</button>
+  </div>
+  <button class="next">Next</button>
+</section>
+<section>
+  <h1>Catch the bebe shark</h1><p id="score">Tap it 5 times</p>
+  <div id="sea"><button id="shark" aria-label="Shark">🦈</button></div>
+  <button class="next" id="unlock" hidden>You caught it! Next</button>
+</section>
+<section>
+  <h1>Your coupons</h1><p>Tap one to claim it</p>
+  <button class="item coupon">💋 Unli kisses</button>
+  <button class="item coupon">🤝 Unlimited holding hands</button>
+  <button class="item coupon">🤗 Unlimited hugs</button>
+  <button class="next">One last thing</button>
+</section>
+<section>
+  <h1>My letter to you</h1>
+  <div class="box"><div class="letter">Happy New Year, my  bebe shark! ❤️
+
+Thank you for coming into my life this year. Having you in my life is one of the best things that has ever happened to me. You make my boring days wonderful and so much more interesting. I'm so happy and excited to wake up every day because I have someone to look forward to seeing and talking to.
+
+Ever since the day we started talking, I felt like I've known you for so much longer. I'm so comfortable and at ease whenever I'm with you. When I'm with you, I feel like the happiest person in the world. I hope we get to make even more beautiful memories together next year. I'm looking forward to spending each day and the whole year with you.
+
+I'm sorry if I'm annoying sometimes and for the times I've made you sad or cry. I'm trying to become a better person every day, not just for myself but also for you. I want you to feel more loved, appreciated, and understood. I never want to be the reason you get hurt, and I'll keep doing my best to love you the way you deserve.
+
+Thank you for everything, baby. I hope we get to achieve our dreams and goals next year, with each other by our sides. I hope we continue growing together, supporting each other, and loving each other through everything.
+
+I love you so much, baby. 2026 wouldn't have been as wonderful as it was without you. I'm so grateful that I got to spend this year with you, and I can't wait to spend a lifetime with you.
+
+I love you so much, my girl. Always, in all ways. ❤️</div></div>
+  <button id="again">Start again</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('section')];
+let n=0;
+function go(i){pages[n].classList.remove('on');n=i;pages[n].classList.add('on');scrollTo(0,0)}
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(n+1));
+$('again').onclick=()=>go(0);
+
+const c=$('c'),x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,340,368);['#f7b733','#ffe98a','#f4a93c','#fff3b0','#f2a93b'].forEach((k,i)=>g.addColorStop(i/4,k));x.fillStyle=g;x.fillRect(0,0,340,368);
+x.textAlign='center';x.font='22px serif';for(let i=0;i<45;i++)x.fillText(['✨','⭐','💛','🌼'][i%4],Math.random()*340,Math.random()*368);
+x.fillStyle='#fffdf3';x.fillRect(50,150,240,70);x.fillStyle='#5b4216';x.font='bold 26px cursive';x.fillText('Scratch me, bebe 💌',170,194);
+function fireworks(){for(let k=0;k<6;k++)setTimeout(()=>{const l=15+Math.random()*70,t=10+Math.random()*50,col=['#ff5f7e','#ff9f1c','#7b5cff','#19a974'][k%4];for(let i=0;i<18;i++){const s=document.createElement('span');s.className='pop';s.textContent='●';s.style.cssText=`left:${l}vw;top:${t}vh;color:${col};--x:${Math.cos(i*.35)*110}px;--y:${Math.sin(i*.35)*110}px`;document.body.append(s);setTimeout(()=>s.remove(),800)}},k*300)}
+x.globalCompositeOperation='destination-out';x.lineWidth=48;x.lineCap='round';
+let last;
+let shown;const done=()=>{if(shown)return;shown=1;c.style.opacity=0;c.style.pointerEvents='none';fireworks()};
+function rub(e){const r=c.getBoundingClientRect(),p=[(e.clientX-r.left)*340/r.width,(e.clientY-r.top)*368/r.height];x.beginPath();x.moveTo(...(last||p));x.lineTo(p[0]+.1,p[1]);x.stroke();last=p}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=null;rub(e)};
+c.onpointermove=e=>{if(e.buttons)rub(e)};
+c.onpointerup=()=>{const d=x.getImageData(0,0,340,368).data;let k=0;for(let i=3;i<d.length;i+=4)if(!d[i])k++;if(k>340*368*.5)done()};
+$('all').onclick=done;
+
+const wishes=['🎢 Go to Enchanted Kingdom','🎡 Go to Fantasy World','🥰 Fake face to face together','⛰️ Go to Tagaytay','🏛️ Go to a museum'];
+let added=[];
+try{added=JSON.parse(localStorage.getItem('wishes'))||[]}catch(e){}
+function addWish(t){const b=document.createElement('button');b.className='item';b.textContent=t;b.onclick=()=>b.classList.toggle('did');$('list').append(b)}
+[...wishes,...added].forEach(addWish);
+function add(){const v=$('wish').value.trim();if(!v)return;addWish('💛 '+v);added.push('💛 '+v);try{localStorage.setItem('wishes',JSON.stringify(added))}catch(e){}$('wish').value=''}
+$('add').onclick=add;
+$('wish').onkeydown=e=>{if(e.key==='Enter')add()};
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='petal';s.textContent='🌸';s.style.cssText=`left:${Math.random()*95}%;font-size:${12+Math.random()*14}px;animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*9}s`;document.body.append(s)}
+
+const deck=[...document.querySelectorAll('.love')];
+function stack(){deck.forEach((b,i)=>{b.style.zIndex=9-i;b.style.transform=`translateY(${i*14}px) rotate(${[0,5,-5][i%3]}deg) scale(${1-i*.04})`;b.tabIndex=i?-1:0})}
+deck.forEach(b=>{const front=b.innerHTML;b.onclick=()=>{if(b!==deck[0]||b.classList.contains('away'))return;
+if(!b.classList.contains('open')){b.classList.add('open');b.textContent=b.dataset.t;return}
+b.classList.add('away');setTimeout(()=>{deck.push(deck.shift());b.classList.remove('away','open');b.innerHTML=front;stack()},350)}});
+stack();
+let hits=0;
+$('shark').onclick=e=>{hits++;$('score').textContent='Caught '+Math.min(hits,5)+' of 5';e.target.style.left=Math.random()*75+'%';e.target.style.top=Math.random()*70+'%';if(hits>=5)$('unlock').hidden=false};
+document.querySelectorAll('.coupon').forEach(b=>b.onclick=()=>{b.textContent='Claimed 💗';b.disabled=true});
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');s.className='pop';s.textContent=['💛','✨','🌼','🍯'][i%4];s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--x:${Math.cos(i*.63)*90}px;--y:${Math.sin(i*.63)*90}px`;document.body.append(s);setTimeout(()=>s.remove(),800)}},true);
+</script>
+</body>
+</html>
