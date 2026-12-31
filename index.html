@@ -66,6 +66,7 @@ h1{font-size:36px}
 #modal{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:#5b421699}
 #modal .box{width:100%;max-width:300px;animation:boing .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes boing{from{scale:.4;opacity:0}}
+#mute{position:fixed;right:10px;bottom:10px;z-index:6;padding:10px 14px;margin:0}
 </style>
 </head>
 <body>
@@ -124,6 +125,8 @@ Thank you for everything, baby. I hope we get to achieve our dreams and goals ne
 I love you so much, baby. 2026 wouldn't have been as wonderful as it was without you. I'm so grateful that I got to spend this year with you, and I can't wait to spend a lifetime with you.
 
 I love you so much, my girl. Always, in all ways. ❤️</div></div>
+  <button id="play">Play our song 🎶</button>
+  <div id="yt"></div>
   <button id="again">Start again</button>
 </section>
 </main>
@@ -177,6 +180,15 @@ timer=setInterval(()=>{ink.data+=chars[i++];if(i>=chars.length)finish()},20)}
 letter.onclick=finish;
 new MutationObserver(()=>{const on=letter.closest('section').classList.contains('on');if(on&&!writing)write();if(!on)clearInterval(timer);writing=on}).observe(letter.closest('section'),{attributes:true});
 $('unlock').addEventListener('click',()=>{$('modal').hidden=true;hits=0;$('score').textContent='Tap it 5 times'});
+$('play').onclick=()=>{$('song').pause();$('yt').innerHTML='<iframe title="Our song" src="https://www.youtube.com/embed/qJ4BHM9CgGU?autoplay=1&playsinline=1" style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>'};
+$('again').addEventListener('click',()=>{$('yt').innerHTML=''});
+</script>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button id="mute" aria-label="Music on or off" hidden>🎵</button>
+<script>
+const song=document.getElementById('song'),mute=document.getElementById('mute');
+document.querySelector('.next').addEventListener('click',()=>{song.volume=.6;song.play().then(()=>mute.hidden=false).catch(()=>{})});
+mute.onclick=()=>{if(song.paused){song.play();mute.textContent='🎵'}else{song.pause();mute.textContent='🔇'}};
 </script>
 </body>
 </html>
